@@ -1,0 +1,10 @@
+{{define "content"}}{{$l := .D}}
+<div class="actions no-print"><button type="button" data-print>Print</button><a class="button ghost" href="/lots/{{$l.ID}}">Back</a></div>
+<section class="paper"><h1>Quality sheet</h1><p><strong>{{$l.Settings.Company}}</strong></p>
+<dl class="facts"><dt>Product</dt><dd>{{$l.Name}}{{if $l.Spice.Latin}}, <span class="latin">{{$l.Spice.Latin}}</span>{{end}}</dd><dt>Lot</dt><dd><strong>{{$l.Number}}</strong></dd>{{if $l.GradeID}}<dt>Grade</dt><dd>{{$l.Grade.Code}} {{$l.Grade.Name}}{{if $l.Grade.Source}}, {{$l.Grade.Source}}{{end}}</dd>{{end}}{{if $l.Origin}}<dt>Origin</dt><dd>{{$l.Origin}}</dd>{{end}}<dt>Best before</dt><dd>{{date $l.BestBefore}}</dd><dt>Allergens</dt><dd>{{if $l.Allergens}}{{join $l.Allergens ", "}}{{else}}None recorded{{end}}</dd></dl>
+{{if $l.Barred}}<div class="note warn">Do not send this sheet to a customer: the lot {{$l.Barred}}.</div>{{end}}
+<div class="table-wrap"><table><thead><tr><th>Property</th><th>Method</th><th>Limit</th><th class="num">Result</th><th>Unit</th></tr></thead><tbody>
+{{if $l.Blend}}{{range $l.Findings}}<tr><td>{{.Property.Name}}</td><td>{{.Property.Method}}</td><td>{{.Limit.Text}}</td><td class="num">{{template "finding" .Finding}}</td><td>{{.Property.Unit}}{{if .Property.Dry}}, dry basis{{end}}</td></tr>{{end}}
+{{else}}{{range $l.Verdicts}}{{if eq .Grade.ID $l.GradeID}}{{range .Findings}}<tr><td>{{.Property.Name}}</td><td>{{.Property.Method}}</td><td>{{.Limit.Text}}</td><td class="num">{{template "finding" .}}</td><td>{{.Property.Unit}}{{if .Property.Dry}}, dry basis{{end}}</td></tr>{{end}}{{end}}{{end}}{{end}}</tbody></table></div>
+<p class="hint">Mean of the latest laboratory report for each property.</p>
+<div class="sign"><span>Date</span><span>Quality manager</span></div></section>{{end}}

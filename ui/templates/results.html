@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>Lab results</h1><div class="actions">{{if can $ "operator"}}<a class="button" href="/results/import">Import a list</a>{{end}}</div></div>
+<form class="filters" method="get" action="/results">{{input .D.F "q" "Lot, spice, laboratory or report" "search"}}{{input .D.F "from" "From" "date"}}{{input .D.F "to" "To" "date"}}<button type="submit">Show</button></form>
+<div class="table-wrap"><table><thead><tr><th>Lot</th><th>Spice or blend</th><th>Day</th><th>Laboratory</th><th>Report</th><th>Results</th></tr></thead><tbody>
+{{range .D.Rows}}<tr{{if .Void}} class="past"{{end}}><td><a href="/lots/{{.LotID}}">{{.Lot.Number}}</a></td><td>{{.Lot.Name}}</td><td class="code">{{date .On}}</td><td>{{.Lab}}</td><td>{{.Ref}}</td><td>{{.Text}}{{if .Void}}<br>{{badge "muted" "Withdrawn"}} {{.Void}}{{end}}</td></tr>{{else}}<tr><td colspan="6" class="empty">No results found.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}
+<p class="hint">Results of a single lot are entered on its own page.</p>{{end}}

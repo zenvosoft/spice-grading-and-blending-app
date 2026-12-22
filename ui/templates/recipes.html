@@ -1,0 +1,5 @@
+{{define "content"}}
+<div class="page-head"><h1>Recipes</h1><div class="actions">{{if can $ "supervisor"}}<a class="button" href="/recipes/new">Add a recipe</a>{{end}}</div></div>
+<form class="filters" method="get" action="/recipes">{{input .D.F "q" "Code or name" "search"}}{{choose .D.F "status" "Status" .D.States}}<button type="submit">Show</button></form>
+<div class="table-wrap"><table><thead><tr><th>Recipe</th><th>Name</th><th class="num">Version</th><th class="num">Components</th><th class="num">Limits</th><th>Approved</th><th>Status</th></tr></thead><tbody>
+{{range .D.Rows}}<tr{{if eq .Status "retired"}} class="past"{{end}}><td><a href="/recipes/{{.ID}}">{{.Code}}</a></td><td>{{.Name}}</td><td class="num">{{.Version}}</td><td class="num">{{len .Components}}</td><td class="num">{{len .Limits}}</td><td>{{if .ApprovedBy}}{{.ApprovedBy}}, {{date .ApprovedAt}}{{end}}</td><td>{{badge .Kind .Status}}</td></tr>{{else}}<tr><td colspan="7" class="empty">No recipes found.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}{{end}}

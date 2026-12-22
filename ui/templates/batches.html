@@ -1,0 +1,4 @@
+{{define "content"}}
+<div class="page-head"><h1>Blend batches</h1><div class="actions">{{if can $ "operator"}}<a class="button" href="/batches/new">Plan a batch</a>{{end}}</div></div>
+<form class="filters" method="get" action="/batches">{{input .D.F "q" "Batch, recipe or order" "search"}}{{choose .D.F "status" "Status" .D.States}}{{input .D.F "from" "From" "date"}}{{input .D.F "to" "To" "date"}}<button type="submit">Show</button></form>
+{{template "batchtable" .D.Rows}}{{pager .D.Pager}}{{end}}

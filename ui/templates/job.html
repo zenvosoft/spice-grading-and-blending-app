@@ -1,0 +1,7 @@
+{{define "content"}}{{$j := .D}}
+<div class="page-head"><h1>{{$j.Method}} {{$j.Number}} {{if $j.Void}}{{badge "muted" "Cancelled"}}{{end}}</h1></div>
+<div class="stats"><div class="stat"><strong>{{num $j.Kg}}</strong><span>kg taken from <a href="/lots/{{$j.LotID}}">{{$j.Lot.Number}}</a></span></div><div class="stat"><strong>{{num $j.OutKg}}</strong><span>kg of products</span></div><div class="stat"><strong>{{num $j.Waste}}</strong><span>kg of waste</span></div><div class="stat"><strong>{{num $j.Missing}}</strong><span>kg missing</span></div><div class="stat"><strong>{{pct $j.Yield}}</strong><span>Yield</span></div></div>
+<p class="hint">{{date $j.On}}, {{$j.Lot.Name}}, cost of the job {{num $j.Cost}}, recorded by {{$j.By}}.{{if $j.Remark}} Remark: {{$j.Remark}}{{end}}</p>
+<h2>New lots</h2>{{template "lottable" $j.Out}}
+{{if and (not $j.Void) (can $ "supervisor")}}<section class="card"><h2>Cancel the job</h2><form class="inline" method="post" action="/jobs/{{$j.ID}}/cancel" data-confirm="Cancel this job and its lots?">{{csrf $}}<div class="field grow"><label for="why">Reason</label><input id="why" name="reason" maxlength="200" required></div><button class="danger" type="submit">Cancel the job</button></form><p class="hint">Possible as long as the new lots are unused and untested. The weight goes back into the first lot.</p></section>{{end}}
+{{template "history" $j.History}}{{end}}

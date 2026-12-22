@@ -1,0 +1,15 @@
+{{define "history"}}<section class="card no-print"><h2>History</h2>
+{{if .}}<ul class="history">{{range .}}<li><span class="hint">{{datetime .CreatedAt}}</span> <strong>{{.Actor}}</strong> {{.Action}}{{if .Detail}}: {{.Detail}}{{end}}</li>{{end}}</ul>
+{{else}}<p class="empty">Nothing recorded yet.</p>{{end}}</section>{{end}}
+
+{{define "lottable"}}<div class="table-wrap"><table>
+<thead><tr><th>Lot</th><th>Spice or blend</th><th>From</th><th>Day</th><th>Best before</th><th class="num">Stock, kg</th><th class="num">Planned, kg</th><th class="num">Cost per kg</th><th>Status</th></tr></thead>
+<tbody>{{range .}}<tr{{if not .Stock}} class="past"{{end}}><td><a href="/lots/{{.ID}}">{{.Number}}</a></td><td>{{.Name}}{{if .Note}}<br><span class="hint">{{.Note}}</span>{{end}}</td><td>{{if .Blend}}<a href="/batches/{{.BatchID}}">Batch</a>{{else}}{{.Supplier.Name}}<br><span class="hint">{{.Ref}}{{if .Origin}}, {{.Origin}}{{end}}</span>{{end}}</td><td class="code">{{date .On}}</td><td class="code">{{date .BestBefore}}{{if .Soon}} {{badge "warn" "Near"}}{{end}}</td><td class="num">{{num .Stock}}</td><td class="num">{{if .Planned}}{{num .Planned}}{{end}}</td><td class="num">{{num .Price}}</td><td>{{badge .StatusKind .Status}}</td></tr>
+{{else}}<tr><td colspan="9" class="empty">No lots found.</td></tr>{{end}}</tbody></table></div>{{end}}
+
+{{define "batchtable"}}<div class="table-wrap"><table>
+<thead><tr><th>Batch</th><th>Planned for</th><th>Recipe</th><th>Order or note</th><th class="num">Size, kg</th><th>Weighed</th><th>Status</th></tr></thead>
+<tbody>{{range .}}<tr><td><a href="/batches/{{.ID}}">{{.Number}}</a></td><td class="code">{{date .On}}</td><td>{{.Recipe.Label}}</td><td>{{.Note}}</td><td class="num">{{num .Kg}}</td><td>{{.Weighed}} of {{len .Lines}} lots</td><td>{{badge .StatusKind .Status}}</td></tr>
+{{else}}<tr><td colspan="7" class="empty">No batches found.</td></tr>{{end}}</tbody></table></div>{{end}}
+
+{{define "finding"}}{{if .Known}}<span{{if not .OK}} class="off"{{end}}>{{num .Value}}</span>{{else}}<span class="unknown">{{if .Missing}}no result for {{join .Missing ", "}}{{else}}not tested{{end}}</span>{{end}}{{end}}

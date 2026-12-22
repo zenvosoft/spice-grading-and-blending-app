@@ -1,0 +1,7 @@
+{{define "content"}}{{$left := .D.Left}}
+<div class="page-head"><h1>Reports</h1><div class="actions"><a class="button ghost" href="{{.D.Export}}">Export CSV</a><button class="ghost" type="button" data-print>Print</button></div></div>
+<form class="filters" method="get" action="/reports">{{choose .D.F "kind" "Report" .D.Kinds "required"}}{{input .D.F "from" "From" "date"}}{{input .D.F "to" "To" "date"}}<button type="submit">Show</button></form>
+<div class="table-wrap"><table><thead><tr>{{range $i, $h := .D.Head}}<th{{if ge $i $left}} class="num"{{end}}>{{$h}}</th>{{end}}</tr></thead><tbody>
+{{range .D.Rows}}<tr>{{range $i, $v := .}}<td{{if ge $i $left}} class="num"{{end}}>{{$v}}</td>{{end}}</tr>{{else}}<tr><td colspan="{{len .D.Head}}" class="empty">Nothing in this period.</td></tr>{{end}}</tbody>
+{{if and .D.Rows .D.Total}}<tfoot><tr>{{range $i, $v := .D.Total}}<th{{if ge $i $left}} class="num"{{end}}>{{$v}}</th>{{end}}</tr></tfoot>{{end}}</table></div>
+<p class="hint">{{.D.Hint}}</p>{{end}}

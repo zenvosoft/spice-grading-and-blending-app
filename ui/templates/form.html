@@ -1,0 +1,5 @@
+{{define "content"}}
+<section class="card"><h1>{{.D.Title}}</h1>{{if .D.Hint}}<p class="hint">{{.D.Hint}}</p>{{end}}
+<form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}<div class="form-grid">
+{{range .D.Fields}}{{if eq .Kind "head"}}<h2 class="sub">{{.Label}}</h2>{{else if eq .Kind "choose"}}{{choose $.D.F .Name .Label .Options .A .B .C}}{{else if eq .Kind "check"}}{{checkbox $.D.F .Name .Label}}{{else}}{{input $.D.F .Name .Label .Kind .A .B .C}}{{end}}
+{{end}}</div><div class="actions"><button type="submit">{{.D.Label}}</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form></section>{{end}}

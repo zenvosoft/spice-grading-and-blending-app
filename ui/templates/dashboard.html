@@ -1,0 +1,17 @@
+{{define "content"}}{{$d := .D}}
+<div class="page-head"><h1>Dashboard</h1>{{if can $ "operator"}}<div class="actions"><a class="button" href="/lots/new">Receive a lot</a><a class="button ghost" href="/batches/new">Plan a batch</a></div>{{end}}</div>
+{{if not $d.Ready}}<div class="note">Start here: add the <a href="/properties">properties</a> your laboratory measures, then the <a href="/spices">spices</a> with their grades and limits.</div>{{end}}
+<div id="live" data-refresh="60"><div class="stats">
+<div class="stat"><strong>{{num $d.Spices}}</strong><span>kg of spices in stock</span></div>
+<div class="stat"><strong>{{num $d.Blends}}</strong><span>kg of blends in stock</span></div>
+<div class="stat"><strong>{{num $d.Value}}</strong><span>value of the stock</span></div>
+<div class="stat{{if or $d.ToGrade $d.ToRelease}} warn{{end}}"><strong>{{len $d.ToGrade}} + {{len $d.ToRelease}}</strong><span>lots to grade, blends to release</span></div>
+<div class="stat{{if $d.Held}} bad{{end}}"><strong>{{num $d.Held}}</strong><span>kg on hold</span></div>
+</div>
+<div class="section-head"><h2>Open batches</h2></div>{{template "batchtable" $d.Batches}}
+<div class="grid two">
+<section class="card"><h2>To grade</h2>{{if $d.ToGrade}}<ul class="links">{{range $d.ToGrade}}<li><a href="/lots/{{.ID}}">{{.Number}}</a> {{.Name}}, {{num .Stock}} kg{{if .Supplier.Name}}, {{.Supplier.Name}}{{end}}</li>{{end}}</ul>{{else}}<p class="empty">No lot waits for its grade.</p>{{end}}</section>
+<section class="card"><h2>Blends to release</h2>{{if $d.ToRelease}}<ul class="links">{{range $d.ToRelease}}<li><a href="/lots/{{.ID}}">{{.Number}}</a> {{.Name}}, {{num .Stock}} kg</li>{{end}}</ul>{{else}}<p class="empty">No blend waits for its release.</p>{{end}}</section>
+<section class="card"><h2>On hold</h2>{{if $d.Holds}}<ul class="links">{{range $d.Holds}}<li><a href="/lots/{{.ID}}">{{.Number}}</a> {{.Name}}: {{.Hold}}</li>{{end}}</ul>{{else}}<p class="empty">No lot is on hold.</p>{{end}}</section>
+<section class="card"><h2>Best before within {{$d.Settings.Warn}} days</h2>{{if $d.Soon}}<ul class="links">{{range $d.Soon}}<li><a href="/lots/{{.ID}}">{{.Number}}</a> {{.Name}}, {{num .Stock}} kg, {{date .BestBefore}}</li>{{end}}</ul>{{else}}<p class="empty">Nothing ends soon.</p>{{end}}</section>
+</div></div>{{end}}

@@ -1,0 +1,4 @@
+{{define "content"}}{{$s := .D}}
+<div class="page-head"><h1>{{$s.Label}}{{if not $s.Active}} {{badge "muted" "Retired"}}{{end}}</h1><div class="actions">{{if can $ "supervisor"}}<a class="button ghost" href="/suppliers/{{$s.ID}}/edit">Edit</a>{{end}}<a class="button ghost" href="/reports?kind=suppliers">Bought and given grades</a></div></div>
+<section class="card"><dl class="facts"><dt>Country</dt><dd>{{if $s.Country}}{{$s.Country}}{{else}}–{{end}}</dd><dt>Contact</dt><dd>{{if $s.Phone}}{{$s.Phone}}{{else}}–{{end}}</dd></dl></section>
+<h2>Lots</h2>{{template "lottable" $s.Lots}}{{template "history" $s.History}}{{end}}

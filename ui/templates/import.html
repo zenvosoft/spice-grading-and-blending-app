@@ -1,0 +1,6 @@
+{{define "content"}}
+<section class="card"><h1>Import lab results</h1><form method="post" action="/results/import" enctype="multipart/form-data">{{csrf $}}{{formerror .D.F}}<div class="form-grid">{{input .D.F "on" "Day of the test" "date" "required"}}{{input .D.F "lab" "Laboratory" "text" "required" "maxlength=100"}}</div>
+{{input .D.F "file" "CSV file" "file" "accept=.csv,.txt"}}{{textarea .D.F "data" "Or paste the lines, with the header line"}}
+<div class="actions"><button type="submit">Import</button><a class="button ghost" href="/results">Cancel</a></div></form></section>
+<section class="card"><h2>File format</h2><p>The first line names the columns: <code>lot,property,value,report</code></p><p class="hint">The report number is optional. Several lines for one lot, property and report are samples; their mean counts. Decimals use a point. The separator is a comma, a semicolon or a tab. If one line is wrong, nothing is imported.</p>
+{{if .D.Properties}}<p class="hint">Properties: {{range $i, $p := .D.Properties}}{{if $i}}; {{end}}{{$p.Code}} = {{$p.Name}}{{end}}.</p>{{end}}</section>{{end}}

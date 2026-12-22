@@ -1,0 +1,10 @@
+{{define "content"}}{{$t := .D}}
+<div class="page-head"><h1>Trace</h1>{{if $t.Start}}<div class="actions"><a class="button ghost" href="/trace/export.csv?q={{$t.Query}}">Export CSV</a><button class="ghost" type="button" data-print>Print</button></div>{{end}}</div>
+<form class="card inline no-print" method="get" action="/trace"><div class="field grow"><label for="q">Lot, lot of the supplier, batch or delivery note</label><input id="q" name="q" value="{{$t.Query}}" maxlength="60" required></div><button type="submit">Trace</button></form>
+{{if $t.Query}}{{if $t.Start}}
+<div class="stats"><div class="stat"><strong>{{len $t.Sources}}</strong><span>supplier lots behind it</span></div><div class="stat"><strong>{{len $t.After}}</strong><span>lots with this material</span></div><div class="stat"><strong>{{num $t.Stock}}</strong><span>kg still here</span></div><div class="stat{{if $t.Sold}} bad{{end}}"><strong>{{num $t.Sold}}</strong><span>kg sold</span></div></div>
+<h2>Sold to</h2><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Lot</th><th>Product</th><th>Day</th><th>Delivery note</th><th class="num">Kg</th></tr></thead><tbody>{{range $t.Dispatches}}<tr><td>{{.Customer}}</td><td class="code"><a href="/lots/{{.LotID}}">{{.Lot.Number}}</a></td><td>{{.Lot.Name}}</td><td>{{date .On}}</td><td>{{.Document}}</td><td class="num">{{num .Kg}}</td></tr>{{else}}<tr><td colspan="6" class="empty">Nothing was sold.</td></tr>{{end}}</tbody></table></div>
+<h2>Lots with this material</h2>{{template "lottable" $t.After}}
+<h2>Supplier lots behind it</h2>{{template "lottable" $t.Sources}}
+{{if and (can $ "supervisor") $t.Stock}}<section class="card no-print"><h2>Hold everything that is still here</h2><form class="inline" method="post" action="/trace/hold" data-confirm="Put all these lots on hold?">{{csrf $}}<input type="hidden" name="q" value="{{$t.Query}}"><div class="field grow"><label for="why">Reason</label><input id="why" name="reason" maxlength="200" required></div><button class="danger" type="submit">Hold</button></form></section>{{end}}
+{{else}}<p class="empty">Nothing in the records carries {{$t.Query}}.</p>{{end}}{{end}}{{end}}
